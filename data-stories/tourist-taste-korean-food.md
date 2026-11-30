@@ -1,11 +1,13 @@
 ---
 layout: archive
-title: "Tourist Taste Korean Food"
-permalink: /data-stories/tourist-taste-korean-food/
+title: "Tourist Taste Korean Food: Method"
+permalink: /data-stories/tourist-taste-korean-food/method/
 author_profile: true
 ---
 
 {% include base_path %}
+
+> This page is the method behind the interactive story. [Read the story: Nobody Here Is a Tourist](/data-stories/tourist-taste-korean-food/)
 
 ![Tourist Taste Korean Food preview](/images/data-stories/tourist-taste-korean-food/preview.png)
 

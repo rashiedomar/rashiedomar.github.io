@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Here Is a Tourist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, curious scrollytelling data story in the Pudding manner
+   IDEA one bibimbap bowl that comes apart into its 500 posts, which fly into groups and then a chart; a second stage serves a Korean table
+   PICTURE pinned full-screen stage; 500 units morph between bowl, clusters and scatter; centred cards scroll over it
+   COLOUR obangsaek: deep cheong blue, white, gochujang red accent, egg yellow, spinach green, black
+   TYPE Black Han Sans display + IBM Plex Sans KR text; modest centred title
+   LAYOUT everything centred; stage 100svh sticky; cards max 440px centred; phone uses the same composition */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--ink:light-dark(#15130f,#f2eee6);--mute:light-dark(#5e5a52,#aaa59b);--line:light-dark(#e7e2d9,#2b2c32);--blue:light-dark(#1d3fa0,#162f78);--red:light-dark(#e23a2a,#f2533f);--yel:#f4b400;--card:light-dark(#ffffff,#1c1d22);--wood:light-dark(#d9a269,#5b3b20);--woodink:light-dark(#2a1a0e,#f6e9d6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hd{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 12px}
+.prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:repeating-linear-gradient(90deg,#e23a2a 0 56px,#f4b400 56px 112px,#23855a 112px 168px,#15130f 168px 224px,#e86a9a 224px 280px,#1d3fa0 280px 336px)}
+.stripe{height:14px;background:repeating-linear-gradient(90deg,#e23a2a 0 56px,#f4b400 56px 112px,#23855a 112px 168px,#15130f 168px 224px,#e86a9a 224px 280px,#1d3fa0 280px 336px)}
+/* intro */
+.intro{min-height:100svh;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:64px 20px}
+.intro .in{max-width:640px;display:grid;justify-items:center;gap:16px}
+.intro h1{font-size:clamp(34px,5vw,56px)}
+.by{font-size:14px;color:#cfd7f5}
+.dek{font-size:clamp(17px,1.5vw,19px);color:#e8ecfb;max-width:34em;margin:0}
+.cue{margin-top:18px;display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:600 14px "IBM Plex Sans KR",sans-serif;background:none;border:0;cursor:pointer;min-height:44px}
+.cue kbd{font:inherit;font-size:12px;background:#fff;color:#1d3fa0;border-radius:5px;padding:0 6px}
+.cue svg{animation:bob 1.6s ease-in-out infinite}
+.cue:focus-visible{outline:3px solid var(--yel);outline-offset:4px;border-radius:8px}
+@keyframes bob{50%{transform:translateY(6px)}}
+.mini{width:120px;height:96px}
+.w{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes up{from{opacity:0;transform:translateY(40%)}}
+.fadein{animation:fade 1s ease both;animation-delay:var(--d,0s)}
+@keyframes fade{from{opacity:0}}
+/* scrolly */
+.scrolly{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg);transition:background-color .9s ease}
+.stage.blue{background:var(--blue)}
+.stage>svg,.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+#ov,#bowl{pointer-events:none}
+#bowl{transition:opacity .9s ease,transform 1.2s cubic-bezier(.6,0,.2,1);transform-origin:50% 50%}
+#bowl .wedges,#bowl .egg,#bowl .steamg{transition:opacity .8s ease}
+.stage.grains #bowl .wedges,.stage.grains #bowl .egg,.stage.grains #bowl .steamg{opacity:0}
+.stage.apart #bowl{opacity:0;transform:scale(.55) rotate(-25deg)}
+.go:not(.gone) #bowl .wedge{animation:spin 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes spin{from{opacity:0;transform:rotate(-40deg) scale(.3)}}
+.go:not(.gone) #bowl .egg>g{animation:drop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:.9s}
+@keyframes drop{from{opacity:0;transform:scale(1.9)}}
+.steam{fill:none;stroke-linecap:round;opacity:0;animation:steam 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}35%{opacity:.75}100%{opacity:0;transform:translateY(-38px)}}
+#ov .fi{animation:fade .7s ease both;animation-delay:var(--d,0s)}
+#ov .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.7,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes grow{from{transform:scaleX(0)}}
+svg text{font-family:"IBM Plex Sans KR",sans-serif}
+.zero{position:absolute;left:0;right:0;top:9svh;text-align:center;pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .6s,transform .6s}
+.zero.on{opacity:1;transform:none}
+.zero b{display:block;font:400 clamp(110px,18vw,200px)/.9 "Black Han Sans",sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.zero span{font-weight:600;font-size:16px;color:var(--mute)}
+.zero b.stamp{animation:stamp .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:scale(1.35) rotate(-6deg)}}
+.tip{position:absolute;z-index:3;max-width:260px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.14);pointer-events:none;opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.tip b{display:block;margin-bottom:4px}
+.tip span{color:var(--mute);font-size:13px}
+.steps{position:relative;z-index:2;margin-top:-100svh;padding:70svh 16px 50svh;pointer-events:none}
+.step{min-height:95svh;display:flex;align-items:center;justify-content:center}
+.step:last-child{min-height:60svh}
+.card{pointer-events:auto;width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:14px;padding:20px 24px;box-shadow:0 10px 34px rgba(10,20,60,.18);text-align:center;opacity:.35;transform:translateY(24px) scale(.97);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.step.on .card{opacity:1;transform:none}
+.card p:last-child{margin-bottom:0}
+.card .k{color:var(--red);font-weight:600}
+.card q{font-style:italic}
+.legend{display:none;list-style:none;padding:0;margin:12px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:13px;text-align:left}
+.legend li{display:flex;gap:6px;align-items:center}
+.sw{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
+.dishcap{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);min-height:78px}
+.dishcap .hd{font-size:24px}
+.dishcap .m{font-size:14px;color:var(--mute)}
+#table .dish{transform-box:fill-box;transform-origin:center;opacity:0;transform:translateY(-50px) scale(1.25);transition:opacity .5s ease var(--d,0s),transform .75s cubic-bezier(.3,1.4,.5,1) var(--d,0s);cursor:pointer}
+#table .dish.on{opacity:1;transform:none}
+#table .dish.on:hover{transform:translateY(-4px) scale(1.04);transition-delay:0s}
+#table .ring{opacity:0;transition:opacity .4s}
+#table .dish.sel .ring{opacity:1}
+#table .dish:focus-visible{outline:none}
+#table .dish:focus-visible .ring{opacity:1}
+/* interlude & outro */
+.mid{text-align:center;padding:clamp(56px,9vw,110px) 20px;display:grid;justify-items:center}
+.mid h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.mid p{max-width:34em;color:var(--mute)}
+.outro{background:var(--blue);color:#fff}
+.outro p{color:#e8ecfb}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:760px;width:100%;margin:22px 0 28px;text-align:center}
+.next div{border-top:3px solid var(--yel);padding-top:10px;font-size:15px;color:#e8ecfb}
+.next b{display:block;font-size:17px;color:#fff}
+.note{font-size:13px;color:#cfd7f5;max-width:40em}
+.back{margin-top:18px;background:none;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:22px;padding:9px 18px;font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer;min-height:44px}
+.back:hover{background:rgba(255,255,255,.12)}
+.back:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:600px){.legend{display:grid}.card{padding:16px 18px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.steam{opacity:0}.rv{opacity:1;transform:none}.card{opacity:1;transform:none}#table .dish{transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="intro" id="top">
+  <div class="in">
+    <svg class="mini fadein" viewBox="0 0 120 96" aria-hidden="true" style="--d:.1s">
+      <path class="steam" style="--d:.2s" d="M45 40c-6-8 6-14 0-24" stroke="rgba(255,255,255,.8)" stroke-width="4"/>
+      <path class="steam" style="--d:1.3s" d="M60 38c-6-8 6-14 0-24" stroke="rgba(255,255,255,.8)" stroke-width="4"/>
+      <path class="steam" style="--d:2.4s" d="M75 40c-6-8 6-14 0-24" stroke="rgba(255,255,255,.8)" stroke-width="4"/>
+      <ellipse cx="60" cy="56" rx="46" ry="12" fill="#f6f1e4"/>
+      <path d="M22 54a10 6 0 0 1 20-2 10 6 0 0 1 18-3 10 6 0 0 1 18 3 10 6 0 0 1 20 2" fill="#23855a"/>
+      <circle cx="60" cy="52" r="6" fill="#f4b400"/>
+      <path d="M12 56h96c0 18-22 32-48 32S12 74 12 56z" fill="#15130f"/>
+      <rect x="44" y="86" width="32" height="6" rx="3" fill="#15130f"/>
+    </svg>
+    <div class="by fadein" style="--d:.2s">A data story by Abdirashid Omar</div>
+    <h1 id="title">Nobody here is a tourist</h1>
+    <p class="dek fadein" style="--d:.9s">I went looking for a tourist’s guide to Korean food in the 500 most-loved posts on Reddit’s r/KoreanFood. What I found were home kitchens.</p>
+    <button class="cue fadein" id="cue" type="button" style="--d:1.3s">Scroll or press <kbd>Enter</kbd><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1v16M2 11l6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</header>
+
+<section class="scrolly" id="s1">
+  <div class="stage blue" id="stage1">
+    <svg id="bowl" aria-hidden="true"></svg>
+    <canvas id="dots" role="img" aria-label="500 posts drawn as dots that move between a bowl, groups by flair and a chart"></canvas>
+    <svg id="ov" aria-hidden="true"></svg>
+    <div class="zero" id="zero"><b>500</b><span>mentions of the word “tourist”</span></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="card"><p>This is a bowl of bibimbap. It’s also my whole dataset: the <b>500 most-upvoted posts</b> on r/KoreanFood, from April 2024 to January 2025.</p></div></div>
+    <div class="step"><div class="card"><p>Each topping is one kind of post, sized by how many posts carry that flair. The spinach is <b>home cooking</b>. It fills a quarter of the bowl on its own.</p><ul class="legend" id="legend"></ul></div></div>
+    <div class="step"><div class="card"><p>Look closer. Every grain in this bowl is <b>one post</b>.</p></div></div>
+    <div class="step"><div class="card"><p>Pull them apart by flair, and the shape of the community shows up.</p></div></div>
+    <div class="step"><div class="card"><p><b>124 posts</b> are flaired Homemade. Only <b>26</b> are about eating out, at a restaurant back home or on a trip to Korea.</p></div></div>
+    <div class="step"><div class="card"><p>So I searched every title, every post and every comment thread for the word “tourist”.</p><p class="k">It never comes up. Not once.</p></div></div>
+    <div class="step"><div class="card"><p>Moms come up instead, in <b>45 posts</b>. The most-upvoted post of all is <q>Every Korean mom has made this for their child at one point</q>, with 2,410 upvotes.</p></div></div>
+    <div class="step"><div class="card"><p>So do first attempts. <b>59 posts</b> are someone trying a dish for the first time, and usually asking how they did.</p></div></div>
+    <div class="step"><div class="card"><p>Now spread every post out: how many upvotes it got, and how much people talked underneath it.</p></div></div>
+    <div class="step"><div class="card"><p><span class="k">Questions</span> collect fewer upvotes, but far more talk: a median of <b>43 comments</b>, against <b>13</b> for everything else.</p></div></div>
+    <div class="step"><div class="card"><p>Hover or tap any dot to read the post behind it.</p></div></div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+<section class="mid" id="mid">
+  <h2 class="rv">Set the table</h2>
+  <p class="rv" style="--d:.15s">If home cooks are writing this guide, what goes on the table? Let’s serve the dishes these 500 posts talk about most.</p>
+</section>
+
+<section class="scrolly" id="s2">
+  <div class="stage" id="stage2">
+    <svg id="table" role="img" aria-label="Korean table with dishes sized by how many posts mention them"></svg>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="card"><p>Each dish is sized by how many of the 500 posts mention it, anywhere in the title, post or comments.</p></div></div>
+    <div class="step"><div class="card"><p><b>Kimchi</b> comes first, in <b>137 posts</b>. More than a quarter of everything.</p></div></div>
+    <div class="step"><div class="card"><p>Then the staples: <b>rice</b> in 100 posts and <b>egg</b> in 73.</p></div></div>
+    <div class="step"><div class="card"><p>Soups and stews keep it warm: <b>soup</b> in 71 posts, <b>jjigae</b> in 57.</p></div></div>
+    <div class="step"><div class="card"><p>Then everything else people cook at home. Tap any dish.</p><div class="dishcap" id="dishcap" aria-live="polite"><div class="hd"></div><div class="m"></div></div></div></div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+<footer class="mid outro" id="end">
+  <h2 class="rv">Nobody here is a tourist</h2>
+  <p class="rv" style="--d:.15s">The most-loved Korean food on Reddit isn’t a restaurant list. It’s kimchi in the fridge, a mom’s kimbap, and a first try at jjigae posted with a question.</p>
+  <div class="next rv" style="--d:.3s">
+    <div><b>Who the food is for</b>Moms, kids, partners and friends.</div>
+    <div><b>The flavour map</b>Sauce, spice, gochujang, garlic, sesame.</div>
+    <div><b>Six menus</b>The topic model, as six menu cards.</div>
+  </div>
+  <p class="note rv" style="--d:.4s">Data: the 500 most-upvoted posts on r/KoreanFood from April 2024 to January 2025, each with at least 90 upvotes, with titles, post text and comments. A “mention” counts posts that use a word anywhere in the title, post or comments.</p>
+  <p class="note rv" style="--d:.45s"><a href="https://rashiedomar.github.io/data-stories/tourist-taste-korean-food/method/" style="color:#fff">How I built it: the method</a> · <a href="https://github.com/rashiedomar/tourist-taste-koreanfood" style="color:#fff">Code and data on GitHub</a></p>
+  <button class="back" id="back" type="button">Back to the top ↑</button>
+</footer>
+
+<script type="application/json" id="posts">[["Every Korean mom has made this for their child at one point",2410,82,"Street food & sweets","m"],["My girl made me dinner, she cooks me dinner once every 3 months.",1496,106,"Homemade",""],["Beef Bulgogi and homemade banchan",1495,39,"Meat & BBQ",""],["Gimbap for my sons first day at his new school",1340,32,"Homemade","m"],["How is my Kimbap?",1312,76,"Street food & sweets","q"],["Bulgogi Kimbap",1020,19,"Homemade",""],["I ate raw meat at a bar with my friend yesterday",950,145,"Eating out",""],["This is a creamy and spicy kimchi gochujang ramen I came up with this morning",840,34,"Everything else",""],["Japchae !",825,31,"Homemade","f"],["I found white spots on kimchi that I bought 2 weeks ago. Is it safe to eat? Maybe for kimchi soup?",818,56,"Kimchi","q"],["I did it! and it's because you helped me 🫶🏼",774,31,"Homemade",""],["\"Western school lunch\" according to my school",775,93,"Classics & sides",""],["tummy satisfied :p",741,15,"Everything else",""],["How did I do as a Puerto Rican making lunches for my Korean boyfriend?",733,103,"Classics & sides","mq"],["I made Jjajangmyeon, Japchae, & Kimchi",718,26,"Kimchi",""],["My neighbor dropped off some kimbap they made. It was delicious!",711,23,"Homemade",""],["What have I jeon",707,34,"Classics & sides",""],["My girlfriend made kimbap and we brought them to a Dodger game 😋",706,21,"Street food & sweets",""],["Went to a Quokka themed Cafe in Korea! Had matcha lattes and tiramisu!",664,8,"Street food & sweets","k"],["Spicy stir fried squid, bulgogi and some of my favorite sides",659,35,"Homemade",""],["단금이한식뷔폐 in Gyeongju-si, South Korea",620,18,"Eating out","k"],["Homemade kimchi jiggae with spam ham",591,20,"Homemade","m"],["I, too, decided to do a Korean feast instead of a traditional American Thanksgiving",590,32,"Homemade",""],["My non Korean wife's 1st attempt at Kimchi-jjigae",552,36,"Soups & stews","f"],["Kisa",551,24,"Eating out",""],["Costco Food Court 떡볶이",545,26,"Street food & sweets",""],["It’s soup season",537,16,"Soups & stews",""],["A few weeks ago I saw a girl on youtube eating jajangmyeon and now I cant stop having it",523,154,"Soups & stews",""],["Mackerel sashimi (고등어회) in Jeju.",529,29,"Eating out","k"],["I’m grateful to see people enjoying Korean food (and culture in general).",521,90,"Kimchi","mk"],["Part of being an adult is realizing you can have cold barley tea in a wine glass",510,11,"Everything else",""],["My kiddo will only eat veggies in Korean food.",503,101,"Questions",""],["김치찌개전문점 in Seoul, South Korea",496,32,"Eating out","k"],["First try kimbap",476,17,"Homemade","f"],["Mom & pop shop so nicely gave this for free after a purchase. How should I prepare/eat this tteok?",477,60,"Questions","mq"],["korea delivery foods photo",475,26,"Street food & sweets","k"],["Made japchae for the first time!",461,19,"Homemade","f"],["김치순두부찌개",455,16,"Soups & stews","f"],["Korean BBQ for my Birthday",440,21,"Meat & BBQ",""],["The last few days I made gochujang spam rice balls and spam and kimchi fried rice",435,34,"Homemade",""],["Tried some sweet potato bread from H mart after seeing it all over social media and yeah, this was incredible",434,47,"Street food & sweets",""],["Can someone come over and help me rinse all the perilla leaves? I’ll share. 😥making krn soy sauce pickled perilla leaves.",417,47,"Homemade","q"],["I made Kimchi! 🤩",407,32,"Kimchi",""],["I tried to make Gimbap",405,27,"Homemade",""],["What sauce is this on my cabbage side dish",403,74,"Questions",""],["Which is better? Jajangmyeon or Jjamppong",395,122,"Noodles","q"],["Perfect Korean Lunch?",392,14,"Classics & sides","q"],["Skirt Steak Bibimbap",389,12,"Homemade",""],["what is your fave korean food?",383,165,"Questions","q"],["My mother korean rolled omelet",383,8,"Classics & sides","m"],["Meal prepped a bunch of banchan and I couldn’t help but try them all.",383,38,"Classics & sides",""],["My first homemade jjajangmyeon",376,33,"Noodles",""],["First time making kimbap! Thoughts/suggestions?",382,40,"Homemade","mfq"],["What fish is this that was complimentary with the Korean soondubu order?",380,20,"Soups & stews","q"],["Which is your favorite?",367,56,"Kimchi","q"],["6000won University cafeteria food",371,23,"Soups & stews",""],["opinions on this brand of kimchi?",371,93,"Kimchi","q"],["Tuesday's Korean Company Lunch",366,37,"Classics & sides",""],["Gochujang flavor spam",368,100,"Meat & BBQ",""],["My first kalguksu to accompany the fresh made kimchi",365,12,"Homemade",""],["Why pick one if you can get both 😋",364,38,"Soups & stews",""],["Hangover soup",364,23,"Soups & stews",""],["Mom's Kimchi = Best Kimchi",355,37,"Kimchi","m"],["간짜장",355,19,"Noodles",""],["Oh my gosh! This bread looks just like a real sweet potato!",359,41,"Street food & sweets",""],["Korean Dinner in AZ :)",356,13,"Homemade",""],["It's getting hot in Sydney right now, so I made Bibim Guksu for lunch!",360,14,"Homemade",""],["The perfect bite.",346,19,"Meat & BBQ",""],["Homemade tteokbokki",351,9,"Homemade",""],["This must be the \"prettiest\" kimchi I've made so far",349,11,"Kimchi",""],["Spam kimchi jjigae night",346,21,"Soups & stews",""],["Korean Thanksgiving because it was just us, so why not. Brisket, galbijjim, pork bulgogi, and various banchan",339,11,"Homemade",""],["Why naengmyeon is not popular in the western world?",333,129,"Questions","q"],["Kimchi fried rice",330,31,"Kimchi",""],["Breakfast of Champions",336,23,"Soups & stews",""],["My very first Sundubu Jjigae!",326,10,"Soups & stews",""],["I ate delicious Korean food and drank Korean beer 🍻",321,21,"Meat & BBQ",""],["Kimbap - my first attempt",322,15,"Homemade","f"],["i made 찹쌀호떡! (sweet rice hotteok)",314,19,"Street food & sweets","k"],["I made hotteok today for the first time",316,28,"Homemade","f"],["My sad first attempt at making kimchi vs my most recent",310,31,"Kimchi","f"],["First time kimchi-jjagae",310,12,"Soups & stews","f"],["I made bibimbap (비빔밥)",306,24,"Homemade",""],["What is your favorite Korean Food",303,90,"Street food & sweets",""],["Gochujang spam egg fried rice",304,12,"Homemade",""],["H-Mart run",301,45,"Everything else",""],["Tuna kimbap with perilla leaves and pickled daikon.",299,30,"Homemade",""],["Galbi Bibimbap",302,14,"Homemade",""],["Korean restaurant that doesn’t serve kimchi..",303,134,"Questions",""],["I love Bonchon so much.",298,47,"Street food & sweets",""],["Post syndrome after watching Culinary Class Wars",297,4,"Noodles",""],["Bibimguksu",301,8,"Noodles",""],["Kimchi fried rice. Looked OK but didn’t taste as great.",297,42,"Classics & sides",""],["Lunches I had this past week",295,4,"Classics & sides",""],["Smoked Pork Belly",289,9,"Street food & sweets",""],["Jjajangmyeon, my favourite comfort food",295,29,"Noodles",""],["My breakfast",288,33,"Meat & BBQ",""],["What is this brain looking food in my guk?",288,82,"Questions","q"],["HMart dropped these to $2",287,38,"Noodles",""],["Kimbap party",286,15,"Street food & sweets",""],["Spam and kimchi fried rice",285,25,"Homemade",""],["Found this treasure at a Korean store today",285,45,"Kimchi",""],["We got a good deal on cucumbers today",280,19,"Kimchi",""],["This is the lunch box I ate at work today!",278,12,"Classics & sides",""],["Gamjatang",278,28,"Soups & stews",""],["A German‘s first attempt on tteokbokki",273,32,"Homemade","f"],["What is the yellow side thing? And what it’s called?",270,70,"Questions","q"],["I made gimbap. I was pretty pleased with how it turned out",268,23,"Homemade",""],["I have such a profound love for 육개장.",265,19,"Homemade",""],["Korean x Italian Fusion - Jjajang Arancini",266,31,"Homemade",""],["What are your opinions to the melona ice cream?",265,94,"Street food & sweets","q"],["What I've eaten for recent days",259,21,"Eating out",""],["Kimbap and deconstructed Seotteok Seotteok ☺️",262,29,"Homemade",""],["I love Naengmyeon",259,33,"Homemade",""],["After yet another disappointing take-out experience I tried cooking Jajangmyeon myself for the first time. It was great!",265,31,"Noodles","mf"],["Various banchan",255,8,"Homemade",""],["There was an attempt... To do mandus",260,34,"Classics & sides","f"],["Lazy mandu jeongol",257,20,"Classics & sides",""],["My mother cooked",254,14,"Homemade","m"],["[Homemade] kimchi jjigae",254,13,"Soups & stews",""],["Cooked some Kimchi Jjigae",250,25,"Soups & stews",""],["Kimbap lunch days are good lunch days",251,5,"Classics & sides",""],["Tteokbokki and Kimbap me and my mom made this year",246,8,"Street food & sweets","m"],["Homemade Hoe-deopbap",254,10,"Homemade",""],["Doenjang jjigae for one",249,14,"Soups & stews",""],["Naengmyeon and samgyeopsal🔥",250,8,"Eating out",""],["I got creative and added sautéed kimchi and bacon to my spaghetti.",248,7,"Everything else",""],["What’s your favorite “no effort” meal?",247,112,"Questions","q"],["Trying to make kimchi by myself",244,25,"Kimchi","mf"],["Bibimpap",243,19,"Homemade",""],["Today from scratch: Bulgogi Bibimbap",248,8,"Homemade",""],["Clean out the fridge bibimbap",239,16,"Homemade",""],["Proud of these rolls looking divine.. before I cut them.",239,22,"Street food & sweets",""],["Korean Radish in fermentation jar",240,22,"Kimchi","f"],["연화고등어와전갱이 in Tongyeong-si, South Korea",235,8,"Eating out",""],["Duck Jjajangmyeon (Health reasons no pork) so I'm adjusting.",236,28,"Homemade",""],["4 roasted fish meal!! Absolutely stellar with all you can eat japchae and dakbokkeum tang",239,19,"Eating out",""],["Made some Deconstructed Seotteok Seotteok and Kimbap again as requested by my family ☺️",235,36,"Homemade",""],["Budae jjigae weather",231,13,"Soups & stews",""],["What do you call these vegetables in Korean?",230,53,"Questions","q"],["Kimchi Jjigae in Seoul 😋",228,6,"Soups & stews","k"],["For my bday I went to BB.Q chicken. Drove two hours to get there. It was my first time trying it.",232,34,"Street food & sweets","f"],["I cooked jjajjang noodle for the first time.",233,15,"Homemade","f"],["First time dakgalbi ❤️ The chicken is so succulent after marinading for 24 hours",229,13,"Homemade","f"],["My favorite take-out",229,16,"Everything else",""],["My mother homemade",229,14,"Classics & sides","m"],["These are delicious",222,17,"Street food & sweets",""],["LA Galbi. I think grilling in the backyard is better than restaurants.",223,9,"Meat & BBQ",""],["Netflix ice cream is a thing in Korea",221,27,"Street food & sweets","k"],["I don't know how to eat this",223,71,"Questions",""],["I made 김밥 yesterday.",218,11,"Street food & sweets",""],["Trying to perfect 호떡 for my boyfriend",221,17,"Street food & sweets",""],["Made food for Chuseok for me and my gf!!",222,8,"Homemade",""],["Went to a Korean market and found some cool things — what would you do with these?",220,77,"Everything else","q"],["Finished Kimjang!",219,25,"Kimchi",""],["Made Korean BBQ at home in Scotland for friends for the first time - they loved it! 🎉",220,19,"Meat & BBQ","f"],["Street Food Boong'er Bbang",218,25,"Street food & sweets",""],["Some dishes I made.",215,11,"Homemade",""],["Pork shoulder in Busan",216,34,"Eating out","k"],["Bibim-Burrito",219,32,"Everything else",""],["Concluding the year with a nice warm bowl of yukgaejang! Happy New Years!",213,8,"Homemade",""],["닭 죽",212,13,"Homemade",""],["Your opinion to Korean corn dogs?😋 how do you like your corn dog the best?",214,50,"Questions","q"],["Hangover cure 🤌",210,12,"Soups & stews",""],["Made some kimbap",210,13,"Homemade",""],["I'm trying to make dishes with what I have and Spam was the inspiration to make spam gimbap and spam jjigae.",210,9,"Homemade",""],["Did you really eat Shin Ramen if you did not cook it in this pot?",212,55,"Noodles","q"],["It's winter in Australia. There's only one thing for that.",211,44,"Soups & stews",""],["Bibimbap lunch",208,4,"Classics & sides",""],["Soju dispenser in action",215,22,"Everything else",""],["Perfect meal: Galbi Jjim & Mandu",207,10,"Classics & sides",""],["Korean fried chicken … so good",209,7,"Meat & BBQ",""],["Food I made recently",204,11,"Homemade",""],["I was craving both, so I made 돼지불고기볶음밥",209,15,"Homemade",""],["First time making bibimbap!",209,7,"Homemade","f"],["Kimchi Jjigae",206,9,"Soups & stews","f"],["First Kbbq experience!",205,19,"Meat & BBQ",""],["Something light",207,11,"Street food & sweets",""],["Jajangmyeon is my comfort food",202,25,"Noodles",""],["Does anyone else love these??!!",205,10,"Street food & sweets","q"],["I made jeon using an egg mold😆",203,18,"Classics & sides",""],["Samgyupsal night",202,10,"Meat & BBQ",""],["What is this?",201,31,"Questions","q"],["Pickled radish- how to store after opening package?",204,35,"Questions","q"],["korea bbq never disappoints me👍",201,22,"Meat & BBQ",""],["Monday's Korean Company Lunch",202,30,"Classics & sides","m"],["Monday's Korean Company Lunch",204,32,"Classics & sides",""],["My dumplings homemade",200,7,"Classics & sides",""],["Today is Chuseok, a major holiday in Korea",204,3,"Classics & sides","k"],["Kimchi with love by Maangchi",198,12,"Kimchi",""],["비빔냉면 to help survive this LA heatwave",195,9,"Noodles",""],["Soondae",192,29,"Homemade",""],["Tteokbokki and gimbap night",191,10,"Homemade",""],["Gochujang jjigae for a quick lunch",195,11,"Soups & stews",""],["Made dak bokkeum tang 닭볶음탕 again. It's so addictive.",190,22,"Homemade",""],["Spicy mixed noodles!",192,8,"Homemade",""],["What's In My Lunch?",186,36,"Questions","q"],["First time having galbi tang.",186,17,"Soups & stews","f"],["Kimchi fried rice",188,13,"Kimchi",""],["Mom always makes it the best!",188,6,"Soups & stews","m"],["Made some Banchan",187,14,"Classics & sides",""],["Dakgalbi for one",188,5,"Meat & BBQ",""],["Hotel cooking series: the bunsik edition",187,16,"Street food & sweets",""],["One of my favorite food",187,9,"Street food & sweets",""],["Lunch Today - Nothing fancy, but hit the spot",184,5,"Homemade",""],["how do you guys store your tteok?",183,25,"Questions","q"],["I had kimchi pancake (Kimchijeon)!",183,3,"Classics & sides",""],["Bossam",182,15,"Meat & BBQ",""],["Bb.Q Chicken Tteokbooki",185,6,"Questions",""],["Marinated eggs, so simple but forever a favorite. (Recipe in comments)",183,33,"Homemade",""],["They never got to enjoy KBBQ",181,27,"Meat & BBQ",""],["I made sweet & spicy cauliflower",183,3,"Everything else","f"],["Got to visit a K-Ramyun shop tonight :-)",181,8,"Eating out",""],["Autumn dolsot bibimbap",177,8,"Homemade",""],["Chorizo and kimchi fried rice!",181,12,"Kimchi",""],["Pls help me with the recipe!!",175,33,"Questions",""],["Spicy cold noodles",179,12,"Noodles",""],["Visiting with Mom in Fort Lee",178,13,"Noodles","m"],["I made Kimbap (김밥)",177,16,"Homemade",""],["Spicy Ground Beef Bulgogi made by me today :)",177,16,"Homemade",""],["What are your favorite dishes that are lesser known, or not often seen on this sub?",176,55,"Noodles","mq"],["Tuna kimchi jjigae",172,12,"Soups & stews",""],["Kimchi jjigae at the end of a long week",175,2,"Soups & stews",""],["What is the name of this street food?",175,25,"Questions","qk"],["New Korean convenience store opened in our town and these are some of the stuff we got :)",178,12,"Street food & sweets",""],["Korean Soy Egg",175,29,"Street food & sweets","f"],["Where have you been all my life?",170,26,"Kimchi","mq"],["Saturday kalbi dinner",173,18,"Homemade","m"],["Because I can’t tolerate spice anymore, I made sundubu-jjigae with 3/4 Hungarian paprika to 1/4 gochugaru. I liked it. Am I going to hell?",171,37,"Soups & stews","q"],["Toasted Cheese-filled Kimchi Triangle Gimbap",169,6,"Kimchi",""],["Gimbap for Seahawks game",167,23,"Homemade","m"],["Rabokki with homemade chicken and kimchi mandu.",168,11,"Homemade","f"],["Back to Banchan",165,4,"Classics & sides",""],["The degradation of Korean ingredient and food quality",167,65,"Classics & sides","m"],["How many Ramyeon do you usually have at a time?",164,77,"Noodles","q"],["Jajangmyeon",164,13,"Homemade",""],["Korean Fried Chicken Fridays 닭강정",165,15,"Homemade",""],["Tuesday's Korean Company Lunch",165,9,"Classics & sides",""],["IYKYK🍠",165,26,"Homemade",""],["Cheonggukjang jjigae",165,8,"Soups & stews",""],["Made bibimbap for the first time",163,5,"Homemade","f"],["Korean fried chicken",164,3,"Meat & BBQ",""],["Homemade Jjajangmyeon",160,12,"Homemade","f"],["Seafood and green onion pancake",158,9,"Classics & sides",""],["Bibimbap and pancake",161,10,"Eating out",""],["Soup broth is damaging South Korea’s highest mountain, warn officials",162,45,"Noodles",""],["Big bowl of spicy noodles",156,17,"Noodles",""],["Kimchijjigae+White Rice=Perfect❤️",158,13,"Soups & stews","m"],["Kimchi-jjigae, First time making",156,5,"Soups & stews","f"],["My mother homemade",159,33,"Street food & sweets","m"],["Doenjang-jjigae",160,4,"Soups & stews",""],["Homemade jjajangmyeon for my coworker",155,12,"Noodles",""],["My Asian mart doesn't always have soybean sprouts but when they do, I always make Soybean sprout soup Kongnamulguk 콩나물국.",155,9,"Soups & stews",""],["First time trying korean food!!",153,22,"Noodles","f"],["저는 저녁으로 육개장 칼국수를 만들었어요. Made yukgaejang kalguksu for dinner.",157,8,"Homemade",""],["Beef balls in Korean bbq sauce",151,21,"Meat & BBQ",""],["Tonight's dinner",153,10,"Soups & stews","m"],["What is this on my bok choy?",155,32,"Questions","q"],["대현수산 in Pohang-si, South Korea",151,1,"Eating out",""],["when i’m not cooking, or eating something obscure, this is what i like to treat myself with",153,11,"Eating out",""],["What is this sauce?",154,86,"Questions","q"],["My first attempt at kimbap",153,8,"Homemade","f"],["Non-traditional USA Thanksgiving",153,5,"Classics & sides",""],["Pyeongyang naengmyeon",152,37,"Noodles",""],["My first attempt ever at Kimchi Jjigae",152,35,"Soups & stews","f"],["First Time Making Kimchi",148,33,"Kimchi","f"],["Friendsgiving done proper",149,8,"Meat & BBQ",""],["made some kimchi and acorn jelly!",147,18,"Kimchi",""],["Korean Dumplings were Delish!",149,2,"Classics & sides",""],["Sick at home and doenjang-jjigae is my best medicine.",148,17,"Soups & stews",""],["Gochujang update",148,19,"Homemade",""],["Korean cookbooks at my mom’s house",149,10,"Questions","m"],["Korean food hits home. It’s the ultimate comfort food for me after a stressful day!",146,15,"Everything else",""],["고추장 cookies",147,29,"Street food & sweets","f"],["Is korean soy sauce pickled shrimp safe from parasite?",146,40,"Street food & sweets","q"],["Made me an egg roll",146,10,"Classics & sides",""],["Tteokbokki night",147,4,"Street food & sweets",""],["Spicy cold noodles",144,3,"Homemade",""],["Part two of my hotteok series, these are savoury spicy pork bulgogi hotteok stuffed with cheese",142,30,"Homemade","f"],["Can anyone tell me what this is?",146,50,"Questions","q"],["Tteok kochi",142,8,"Street food & sweets",""],["Fresh Cucumber Kimchi",147,17,"Kimchi","m"],["Kettle brand sweet and spicy gochujang chips taste test",141,30,"Street food & sweets",""],["Find Korean foods to suit your taste1",139,11,"Everything else",""],["Pizza heaven",140,3,"Homemade",""],["School has started, weather is changing. Sick season has begun",140,9,"Homemade",""],["So good! Tteok-bokki (떡볶이)",139,9,"Street food & sweets","m"],["First time trying to make Bibimbap",141,31,"Homemade","f"],["what’s your opinion on the buldak dumplings?",140,47,"Questions","fq"],["Japchae",140,4,"Homemade","f"],["Instant naengmyeon for the win!",138,15,"Soups & stews",""],["The most delicious soup—ever!",136,9,"Soups & stews",""],["Monday's Korean Company Lunch",141,5,"Classics & sides",""],["Any foods you grew up eating that you thought were Korean but ended up being some kind of fusion or just straight up from another culture?",140,84,"Questions","mq"],["Jjayangmyeon",139,22,"Street food & sweets",""],["Jajangmyeon!",138,4,"Noodles",""],["My first attempt at bibimbap at home",137,17,"Homemade","f"],["Gimbap attempt 1",140,14,"Homemade","f"],["Time for KBBQ x Raclette at the in-laws",138,13,"Homemade",""],["I followed everyone's advice for my kimchi jjigae",140,16,"Soups & stews","f"],["Homemade Kimchi",136,29,"Kimchi",""],["I just have so much love for Korean food! I made japchae, some honey chicken, kimchi and vegetable pancakes! For a non-korean, how did I do? :)",137,6,"Homemade","q"],["비빔밥 (Bibimbap)",136,13,"Homemade",""],["Homemade Budae Jjigae!",134,4,"Kimchi",""],["Creamy Kimchi Pasta 😮‍💨",136,22,"Kimchi",""],["Kfc",133,6,"Eating out",""],["1 year difference!",134,13,"Homemade",""],["Christmas Dinner in Korea",134,13,"Meat & BBQ","k"],["KBBQ always goes hard",134,6,"Meat & BBQ",""],["Does anyone know what this potato dish is called?",133,16,"Questions","q"],["VS part 10. Rice and some other stuff. Pick one and comment why",134,41,"Classics & sides",""],["Meat jeon plate (Soegogi-jeon or Yukjeon?) from Kimchee restaurant 7 in Aiea, Hawai’i",133,38,"Meat & BBQ","q"],["I made auntie omakase’s seaweed recipe and omg. I am addicted. I can’t stop eating it. Why is it so good???? 🤯",136,12,"Classics & sides","mq"],["Homemade jang kalguksu",131,8,"Noodles",""],["anyone knows what banchan is this please? it tastes like cucumber with olive for me, it’s so good! 🥹",132,7,"Questions","q"],["Homemade Bibim Naengmyeon",130,10,"Homemade",""],["What is this tea? is this tea?",129,66,"Questions","mq"],["Grilled mackerel with millet rice",129,22,"Homemade",""],["Made some steamed egg (Gyeranjjim)! How did I do for my first time?",130,23,"Homemade","fq"],["So what do I do with these? Bought them cheap and have no idea what they are. Used to live in Africa, so aren't afraid of spicy foods. No recipes with fish or shellfish due to allergies.",131,43,"Questions","q"],["my first try at korean fried chicken",131,2,"Homemade","f"],["Visiting Korea. What is this sauce?",127,31,"Questions","fq"],["Korean Fried Chicken and Oi Kimchi",131,7,"Meat & BBQ",""],["부산 돼지국밥 둘루스 Busan Dwaeji Gukbap Duluth, Georgia.",128,8,"Eating out","k"],["Homemade tangsuyuk☺️ Because team dip is the correct way",129,27,"Meat & BBQ",""],["Kimbap and tteokbokki",132,10,"Everything else",""],["is this really fresh bamboo?",130,54,"Questions","q"],["🤤",128,3,"Meat & BBQ",""],["Asked my dad to Make some spicy Korean fried chicken, think he nailed it",128,12,"Meat & BBQ",""],["What toppings do you like on your ramen?🍜",126,36,"Questions","q"],["Dongchimi naengmyeon",129,8,"Noodles",""],["Doenjang Jjigae from Aaron & Claire (Simply Korean)",129,32,"Soups & stews","f"],["160 BBQ in Flushing, New York",127,14,"Eating out",""],["My favorite chips!",127,25,"Street food & sweets",""],["Wednesday Korean Company Lunch",125,27,"Classics & sides",""],["When eating Buldak, do you drink the broth?",130,119,"Questions","q"],["Bibimbap night",126,5,"Classics & sides",""],["Homemade Hotteok",124,10,"Homemade",""],["Nothing wets one's whistle better than Grandma's (할맥) Frozen Beer when the temperature in Korea climbs over 36°C (or 96.8°F)...",128,16,"Eating out","k"],["I drew my own recipe for kimchi",128,37,"Kimchi","k"],["I made Japchae with shrimp and beef. All time favorite noodle… 🤤",128,7,"Noodles",""],["Korean food!!!!",125,3,"Soups & stews",""],["Spot the side dish",129,10,"Questions",""],["Friday's Korean Company Lunch",128,21,"Classics & sides",""],["Korean bbq with this",126,28,"Meat & BBQ",""],["Guess what",126,14,"Questions",""],["First time making kimchijeon",124,30,"Classics & sides","f"],["About to mix these leftovers up",123,13,"Homemade",""],["Homemade rice balls",123,8,"Homemade",""],["Japchae!!!",124,4,"Homemade",""],["Tteokbokki, kim mari, bok choy kimchi, and hobak jeon",125,9,"Homemade",""],["When you want noodles",123,14,"Noodles",""],["Banchan spread at Kook Kbbq in Vancouver, BC",126,1,"Classics & sides",""],["Cheese dakgalbi",127,7,"Meat & BBQ",""],["Made 소떡소떡.",124,4,"Homemade",""],["My life has been so much better since I can now make dolsot bibimbap at home now",124,11,"Classics & sides",""],["Is Tangsuyuk the best side dish with Jajangmyeon",125,38,"Classics & sides",""],["First batch of kimchi!",122,19,"Kimchi",""],["모두에게 행복한 추석 인사를 전하고 싶었어요 ♥️                                                     I just wanted to say happy chuseok to you all ♥️",122,2,"Soups & stews",""],["Korean soy been stew. With a bit of tofu on top.",119,9,"Soups & stews",""],["Today's lunch: Stir-fried squid",119,11,"Classics & sides",""],["November 11th is Pepero Day in Korea.",123,15,"Street food & sweets","k"],["Sundubu jjigae lunch",119,4,"Soups & stews",""],["Pro tip for you all when making bibimbap...",122,47,"Homemade",""],["Breakfast",120,13,"Homemade",""],["My first attempt at making my favorite! Bibimbap. 🤤",118,13,"Homemade","f"],["strawberry cheesecake is our favorite",118,6,"Street food & sweets",""],["My lunch todaaaaaaaay",117,1,"Kimchi",""],["Galbijjim dinner at home",120,29,"Homemade","m"],["daeji bulgogi(spicy pork) and mung bean jelly barchan",117,7,"Meat & BBQ",""],["kinda Korean.. kinda Chinese..",119,13,"Homemade",""],["spicy pork and squid at hmart food court (it’s good and cheap’",122,6,"Meat & BBQ",""],["My failed attempt at Nutella hotteok",118,26,"Questions","f"],["Jinju Naengmyeon",118,10,"Eating out",""],["First ever Korean meal prepared at home.",118,19,"Homemade",""],["Galbi Jjim is my favorite Korean dish",116,9,"Meat & BBQ",""],["Tonight’s Dinner",118,17,"Soups & stews",""],["불족발 (Spicy Jokbal) 족발 (Jokbal) and 보쌈 (Bossam)",116,6,"Everything else",""],["jjajangmyeon",118,9,"Noodles",""],["Samgak Kimbap",119,18,"Homemade",""],["I made jjajangmyeon for the first time!",118,2,"Noodles","f"],["Guys wtf Korean marinated eggs are phenomenal",116,30,"Homemade","m"],["Dinner of champions",116,3,"Meat & BBQ",""],["My Japchae",114,5,"Questions",""],["Korean peppers turned red",115,20,"Questions",""],["Seolleongtang!",116,4,"Eating out",""],["I have improved even more thanks to your advice!",117,10,"Homemade",""],["Kalbi and Meat-jeon plate from 2 moms kitchen",118,8,"Meat & BBQ","m"],["What’s your secret ingredient you can’t pass up when making dumplings?",112,83,"Questions","q"],["통배추 김치 Tongbaechu kimchi 🤤",114,6,"Kimchi","m"],["My gf made some japchae",113,4,"Street food & sweets",""],["Dongtaejeon",117,9,"Classics & sides",""],["My mom tried making homemade kimchi for the first time, Napa cabbage and daikon are hard to find in my country so she used kohlrabi as the main vegetable instead :)",116,30,"Kimchi","mf"],["Used what I had in the fridge to make kimchi bacon fried rice for dinner. Top with avocado before it went brown.",113,11,"Kimchi",""],["Kimchi Jjigae: my favorite!",114,6,"Soups & stews","f"],["Made 자장명 (jjajangmyeon) for the first time!",115,9,"Homemade","f"],["12 kgs of kimchi",115,2,"Kimchi",""],["My husband & son were away for the weekend. You know what that means- I can make all the spicy food I want",113,9,"Homemade",""],["More kimchi fried rice",111,2,"Kimchi",""],["What's your favorite way to use perilla leaves?",111,59,"Questions","q"],["Bibim Naengmyeon in Seoul",112,14,"Noodles","k"],["The Famous Choi Hwajeong's Whole Cucumber Kimbap 최화정님 김밥! Too good to be a diet recipe ><\nRecipe in the comment section!",113,9,"Homemade","m"],["I just finished watching A Nation of Banchan on Netflix and I made my 1st Bibimbap. This will be on my weekly menu. 😁",112,5,"Classics & sides","m"],["Best take out when you need comfort",112,9,"Everything else",""],["simple dinner by my mother",114,6,"Homemade","m"],["Tips for serving foreigners who are first-timers to Korean food? Help!",108,27,"Questions","q"],["Certified korean winter classic.",111,7,"Street food & sweets",""],["I bought a Dutch oven and made gamjatang. It was AMAZING.",110,8,"Homemade",""],["One of the most Korean meals you can eat at 11:30pm lol",111,28,"Classics & sides",""],["Can I freeze japchae?",109,43,"Questions","q"],["First time trying bibimbap! Did I mix it right? Swipe to check 👀",112,15,"Meat & BBQ","fq"],["Camping food 떡볶이",108,8,"Street food & sweets",""],["What do you call this in Korea? So chewy and delicious 😋",109,18,"Street food & sweets","qk"],["kimbap! 김밥!",111,8,"Homemade",""],["Baekmagang (Eel restaurant)",107,8,"Eating out",""],["Gyeranjjim - one of my favorite dishes from my trip to Korea.",108,12,"Soups & stews",""],["Sundubu Thursdays",106,6,"Soups & stews",""],["Korean Sandwich with Eggs, Bacon and Cheese & Spicy Sauce (Recipe in Comments)",108,4,"Street food & sweets",""],["A question for Non-Koreans",109,183,"Questions","m"],["Made bibimbap for lunch just to clear out my fridge a bit!",107,16,"Homemade",""],["순두부 김치 찌개 Sundubu kimchi jjigae",109,14,"Everything else",""],["Kimchi Mandu",108,3,"Homemade",""],["What should I do? Buldak for $.33 each",112,27,"Noodles","q"],["Inspired by Dakbokkeumtang using carrots, celery, and green bell peppers to flavor the stew.",108,10,"Soups & stews",""],["Corn cheese + fried chicken + tteokbokki = 👌🔥",108,0,"Eating out",""],["Refrigerated or no?",108,66,"Questions","mfq"],["a-must-try 🔥",107,10,"Soups & stews","k"],["Wife made me spicy cold noodle.",107,11,"Homemade",""],["Dolsot bibimbap",106,1,"Homemade",""],["Im confused about the origins of this dish(Kuksi)",106,22,"Questions",""],["Monday's Korean Company Lunch",106,10,"Classics & sides",""],["korean traditional food",105,15,"Kimchi",""],["Friday's Korean Company Lunch",106,9,"Classics & sides",""],["samgyeobsal at outdoors",102,9,"Meat & BBQ",""],["Noodles or soup?",107,19,"Soups & stews","q"],["The 팔각도 (grilled chicken) restaurant chain received a Korean patent for the design of their grill...",108,6,"Eating out",""],["Wednesday Korean Company Lunch",106,11,"Classics & sides",""],["돼지갈비 (Charbroiled Pork Short Ribs)",103,5,"Meat & BBQ",""],["Kongguksu (smooth style)",104,12,"Homemade",""],["You’re a real Korean if you like Soondae (sundae)",105,61,"Street food & sweets",""],["What is this kbbq side dish? And how am I supposed to eat it?",102,49,"Questions","q"],["My mex fiancée just showed me this video, \"Mexican gochugaru\" Mexican kimchi...😲",105,45,"Kimchi","m"],["Am I eating this wrong, or do I just not like it? I like rice cakes, but these are 100% tasteless except for the nutty flavor from the powder.",106,92,"Questions","q"],["How to make fluppy steam eggs",103,28,"Classics & sides",""],["Bibim naengmyun",100,37,"Noodles",""],["Tuesday Korean Company Lunch",101,19,"Classics & sides",""],["I drew a carbonara buldak :DD",105,6,"Noodles",""],["Gochujang jjigae and then fried rice I made with the leftover jjigae",102,3,"Homemade",""],["Bbq chicken",102,7,"Eating out","f"],["Gochujang SPAM and mushroom samgak-gimbap, with gochugaru-sesame slaw",98,13,"Street food & sweets",""],["First attempt at Korean food: tteokbokki and bibimbap! lol",102,3,"Homemade","f"],["Nothing better than a hot kimchi Jjigae with tuna on a cold rainy night.",102,2,"Soups & stews",""],["What green leafy vegetable is this?",103,34,"Questions","fq"],["Lunch time - kimchi jjigae",99,7,"Soups & stews",""],["Grilled cutlassfish in Jeju",101,8,"Eating out","mk"],["Spicy cucumber",101,10,"Street food & sweets",""],["Spotted this Canadian Korean hotdog place",99,14,"Street food & sweets",""],["Kimbap",100,4,"Eating out",""],["Steamed Oysters! Perfect for Winter",103,9,"Soups & stews",""],["With a Costco rotisserie chicken: Chicken salad, chicken breast seaweed soup and chicken porridge",98,3,"Homemade",""],["What kind of oil should i use to cook these ?",102,28,"Questions","q"],["Today's 석식(school dinner)",101,5,"Classics & sides",""],["Kimchi Dog & Dumplings",101,19,"Kimchi",""],["Jjajangmyeon 짜장면",99,5,"Homemade",""],["Yukhoe(beef tartare) bibimbab 육회 비빔밥",96,5,"Homemade",""],["Best $2.00 meal I have had!",99,9,"Everything else",""],["All I Want is Korean Food",99,4,"Homemade",""],["got Bibimbap for lunch! 🥘 what’s your favourite kind?",98,11,"Classics & sides","q"],["Wednesday's Korean Company Lunch",99,15,"Classics & sides",""],["I made Sujebi(수제비) with ingredients collected from the sea in Korea. How is it?",99,9,"Noodles","qk"],["Monday's Korean Company Lunch",100,16,"Classics & sides",""],["Soju dispenser",97,11,"Everything else",""],["Thursday Korean Company Lunch",100,7,"Classics & sides",""],["Enjoying a classic Korean BBQ feast tonight.",97,7,"Meat & BBQ",""],["Christmas to me!",97,11,"Questions",""],["Kalbi rice burger and kimchi and cheese waffle fries",99,4,"Everything else",""],["Sunday sundubu jjigae",96,3,"Soups & stews",""],["Homemade K-BBQ",98,16,"Homemade",""],["Non authentic kimbap with baked sweet potato",102,28,"Homemade","m"],["Help! Need help translating a recipe",96,15,"Street food & sweets",""],["Thoughts on fusion/modern takes on Korean food?",97,52,"Questions","q"],["Jjajangmyeon! First time",95,2,"Noodles","f"],["Tuesday's Korean Company Lunch",97,13,"Classics & sides",""],["Don’t waste the other parts of the pig!",95,21,"Street food & sweets",""],["I made soondubu jjigae",98,12,"Soups & stews",""],["Doenjang jigae and banchan",97,2,"Soups & stews",""],["Corny and cheesy",93,2,"Street food & sweets",""],["Fell in love with Magkeolli and can’t get high quality stuff in Germany, so I am trying to make it myself. (Nuruk as well)",92,27,"Homemade",""],["Dwaeji Gukbap but with ribs",94,15,"Soups & stews",""],["Just came here to express my love for Jjammpong.",99,6,"Soups & stews",""],["my attempt at mayak gyeran aka drug eggs [계란장/마약계란]",97,7,"Classics & sides","f"],["나박김치",95,11,"Kimchi","f"],["How do you all prepare your Nongshim ramen? I love the veggie one and I add kimchi, soy sauce, sesame oil, and a drop extra MSG.",98,46,"Soups & stews","q"],["Homemade Bibimbap for lunch using leftover Bulgogi",90,6,"Meat & BBQ",""],["Spicy pork belly soup",91,9,"Soups & stews",""],["Difference in Gochujang",98,14,"Questions",""],["Dolsot Bibimbap",95,4,"Classics & sides","m"],["What is this side dish at the KBBQ?",94,19,"Questions","q"],["What can I do to utilize and / or preserve this bounty of perilla?",94,34,"Questions","q"],["Bossam time",94,2,"Meat & BBQ",""]]</script>
+<script type="application/json" id="dishes">{"n": {"kimchi": 137, "rice": 100, "egg": 73, "sauce": 83, "noodle": 47, "chicken": 42, "soup": 71, "pork": 46, "bibimbap": 41, "kimbap": 48, "jjigae": 57, "tofu": 26, "banchan": 40, "bulgogi": 27, "gochujang": 37, "garlic": 31, "sesame": 36, "tteokbokki": 26, "cheese": 30, "beef": 37, "fish": 39, "cucumber": 22, "mandu": 18, "japchae": 17, "ramen": 22, "onion": 45}, "ex": {"kimchi": "This is a creamy and spicy kimchi gochujang ramen I came up with this morning", "rice": "The last few days I made gochujang spam rice balls and spam and kimchi fried rice", "egg": "Gochujang spam egg fried rice", "sauce": "Can someone come over and help me rinse all the perilla leaves? I’ll share. 😥making krn so", "noodle": "I cooked jjajjang noodle for the first time.", "chicken": "For my bday I went to BB.Q chicken. Drove two hours to get there. It was my first time try", "soup": "I found white spots on kimchi that I bought 2 weeks ago. Is it safe to eat? Maybe for kimc", "pork": "Korean Thanksgiving because it was just us, so why not. Brisket, galbijjim, pork bulgogi, ", "bibimbap": "Skirt Steak Bibimbap", "kimbap": "Gimbap for my sons first day at his new school", "jjigae": "My non Korean wife's 1st attempt at Kimchi-jjigae", "tofu": "Korean soy been stew. With a bit of tofu on top.", "banchan": "Beef Bulgogi and homemade banchan", "bulgogi": "Beef Bulgogi and homemade banchan", "gochujang": "This is a creamy and spicy kimchi gochujang ramen I came up with this morning", "sesame": "Gochujang SPAM and mushroom samgak-gimbap, with gochugaru-sesame slaw", "tteokbokki": "Mom & pop shop so nicely gave this for free after a purchase. How should I prepare/eat thi", "cheese": "Toasted Cheese-filled Kimchi Triangle Gimbap", "beef": "Beef Bulgogi and homemade banchan", "fish": "What fish is this that was complimentary with the Korean soondubu order?", "cucumber": "We got a good deal on cucumbers today", "mandu": "There was an attempt... To do mandus", "japchae": "Japchae !", "ramen": "This is a creamy and spicy kimchi gochujang ramen I came up with this morning", "onion": "Seafood and green onion pancake"}}</script>
+<script>
+{
+const P=JSON.parse(document.getElementById('posts').textContent);
+const DN=JSON.parse(document.getElementById('dishes').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=P.length,TAU=Math.PI*2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const G=[
+ {g:'Homemade',t:'spinach',c:'#23855a',tx:'strip'},{g:'Eating out',t:'fish cake',c:'#e86a9a',tx:'dot'},
+ {g:'Soups & stews',t:'carrot',c:'#ee7b2c',tx:'strip'},{g:'Noodles',t:'mushroom',c:'#b98a5e',tx:'dot'},
+ {g:'Classics & sides',t:'bean sprouts',c:'#f1dc9b',tx:'strip'},{g:'Everything else',t:'radish',c:'#f4efe4',tx:'dot'},
+ {g:'Questions',t:'egg strips',c:'#f4b400',tx:'strip'},{g:'Kimchi',t:'kimchi',c:'#e23a2a',tx:'dot'},
+ {g:'Street food & sweets',t:'zucchini',c:'#97c25f',tx:'dot'},{g:'Meat & BBQ',t:'beef',c:'#7a3e25',tx:'strip'}];
+const GI={};G.forEach((o,k)=>{o.n=P.filter(p=>p[3]===o.g).length;GI[o.g]=k});
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+
+/* title words */
+const h1=$('title');h1.setAttribute('aria-label',h1.textContent);
+h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="--d:${(.35+i*.09).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+$('legend').innerHTML=G.map(o=>`<li><span class="sw" style="background:${o.c}"></span>${esc(o.g)} · ${o.n}</li>`).join('');
+
+/* ---------- stage 1 geometry ---------- */
+const st1=$('stage1'),bowl=$('bowl'),cv=$('dots'),ov=$('ov'),ctx=cv.getContext('2d'),tip=$('tip');
+let W=0,H=0,geo=null,state=0;
+const bowlGeo=()=>{let R=Math.min(H*.33,(W/2-200)/1.14),lab=true;if(R<105){R=Math.min(H*.3,W*.4)/1.14;lab=false}return{cx:W/2,cy:H/2,R,r0:R*.3,out:R*1.14,lab}};
+const wedges=()=>{let a=-Math.PI/2;return G.map(g=>{const da=g.n/N*TAU,w={g,a0:a,a1:a+da};a+=da;return w})};
+const drawBowl=()=>{
+ const{cx,cy,R,r0,out}=geo;let o=`<defs><radialGradient id="stone" cx=".35" cy=".3"><stop offset="0" stop-color="#4a4440"/><stop offset="1" stop-color="#1c1917"/></radialGradient></defs>`;
+ o+=`<circle cx="${cx+R*.06}" cy="${cy+R*.1}" r="${out*1.02}" fill="rgba(0,0,0,.28)"/><circle cx="${cx}" cy="${cy}" r="${out}" fill="url(#stone)"/><circle cx="${cx}" cy="${cy}" r="${R*1.04}" fill="#f6f1e4"/>`;
+ const pt=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)];o+='<g class="wedges">';
+ wedges().forEach((w,k)=>{const{g,a0,a1}=w,da=a1-a0,[x1,y1]=pt(R,a0),[x2,y2]=pt(R,a1),[x3,y3]=pt(r0,a1),[x4,y4]=pt(r0,a0),lg=da>Math.PI?1:0;
+  o+=`<g class="wedge" style="transform-origin:${cx}px ${cy}px;--d:${(k*.08).toFixed(2)}s"><path d="M${x4},${y4}L${x1},${y1}A${R},${R} 0 ${lg} 1 ${x2},${y2}L${x3},${y3}A${r0},${r0} 0 ${lg} 0 ${x4},${y4}Z" fill="${g.c}" stroke="#f6f1e4" stroke-width="3"/>`;
+  const rr=rnd(k*97+13),m=Math.round(g.n*1.5);
+  for(let j=0;j<m&&da>.12;j++){const t=a0+.06+rr()*(da-.12),rad=r0+10+rr()*(R-r0-18),[x,y]=pt(rad,t);
+   if(g.tx==='strip'){const l=R*.07+rr()*R*.05;o+=`<rect x="${x-l/2}" y="${y-1.5}" width="${l}" height="3" rx="1.5" fill="rgba(255,255,255,.28)" transform="rotate(${t*57.3+90+(rr()-.5)*50} ${x} ${y})"/>`}
+   else o+=`<circle cx="${x}" cy="${y}" r="${1.5+rr()*R*.018}" fill="rgba(0,0,0,.16)"/>`}
+  o+='</g>'});
+ o+=`</g><g class="egg"><g style="transform-origin:${cx}px ${cy}px"><path d="M${cx-r0*.95},${cy}C${cx-r0},${cy-r0*.9} ${cx+r0*.6},${cy-r0*1.05} ${cx+r0*.95},${cy-r0*.2}S${cx+r0*.3},${cy+r0} ${cx-r0*.2},${cy+r0*.92}S${cx-r0*.9},${cy+r0*.5} ${cx-r0*.95},${cy}Z" fill="#fffdf7"/><circle cx="${cx+r0*.05}" cy="${cy}" r="${r0*.42}" fill="#f4b400"/><circle cx="${cx-r0*.1}" cy="${cy-r0*.14}" r="${r0*.12}" fill="#ffe08a"/></g></g>`;
+ o+='<g class="steamg">'+[-1,0,1].map((s,j)=>{const sx=cx+s*R*.32,sy=cy-R*.05;return `<path class="steam" style="--d:${(j*1.1+1.6).toFixed(1)}s" d="M${sx},${sy} c${-R*.08},${-R*.12} ${R*.08},${-R*.2} 0,${-R*.32} s${R*.08},${-R*.2} 0,${-R*.3}" stroke="rgba(255,255,255,.75)" stroke-width="${Math.max(3,R*.025)}"/>`}).join('')+'</g>';
+ o+=`<circle cx="${cx}" cy="${cy}" r="${out-2}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>`;
+ bowl.innerHTML=o};
+
+/* ---------- layouts for the 500 dots ---------- */
+const order=[...G].sort((a,b)=>b.n-a.n);
+const L={};
+const layBowl=()=>{const{cx,cy,R,r0}=geo,out=[];const r=Math.sqrt((R*R-r0*r0)/N)*.42;
+ wedges().forEach(w=>{const idx=P.map((p,i)=>i).filter(i=>P[i][3]===w.g.g),n=idx.length,da=w.a1-w.a0;
+  idx.forEach((i,j)=>{const t=(j+.5)/n,rad=Math.sqrt(r0*r0*1.3+t*(R*R*.94-r0*r0*1.3)),ang=w.a0+da*(.08+.84*((j*.618034)%1));out[i]={x:cx+rad*Math.cos(ang),y:cy+rad*Math.sin(ang),r}})});return out};
+let blocks=[];
+const layClusters=()=>{
+ const maxW=Math.min(W*.92,1100),maxH=H*.8,cols=W<600?9:12,gap=W<600?14:28,lh=24;let s=24,rows;
+ for(;s>6;s*=.94){rows=[];let row=[],rw=0;order.forEach(o=>{const bw=cols*s,bh=Math.ceil(o.n/cols)*s+lh;if(row.length&&rw+gap+bw>maxW){rows.push({row,rw});row=[];rw=0}row.push({o,bw,bh});rw+=(row.length>1?gap:0)+bw});rows.push({row,rw});
+  const th=rows.reduce((a,r)=>a+Math.max(...r.row.map(b=>b.bh)),0)+gap*(rows.length-1);if(th<=maxH){rows.th=th;break}}
+ const out=[];blocks=[];let y=(H-rows.th)/2+8;
+ rows.forEach(({row,rw})=>{let x=(W-rw)/2;const rh=Math.max(...row.map(b=>b.bh));
+  row.forEach((b,k)=>{if(k)x+=gap;blocks.push({o:b.o,x,y,w:b.bw});const idx=P.map((p,i)=>i).filter(i=>P[i][3]===b.o.g).sort((a,c)=>P[c][1]-P[a][1]);
+   idx.forEach((i,j)=>{out[i]={x:x+(j%cols+.5)*s,y:y+lh+(Math.floor(j/cols)+.5)*s,r:s*.42}});x+=b.bw});y+=rh+gap});
+ return out};
+let sx=null;
+const layScatter=()=>{const m={l:W<600?44:64,r:W<600?18:Math.max(60,W*.12),t:H*.16,b:62},x0=Math.log10(90),x1=Math.log10(2600),yM=200;
+ const X=v=>m.l+(Math.log10(v)-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-Math.min(v,yM)/yM*(H-m.t-m.b);sx={m,X,Y,yM};
+ const r=W<600?3.4:4.6;return P.map(p=>({x:X(p[1]),y:Y(p[2]),r}))};
+const layout=()=>{geo=bowlGeo();L.bowl=layBowl();L.clu=layClusters();L.sca=layScatter()};
+
+/* ---------- state machine ---------- */
+const INK=()=>getComputedStyle(document.body).color||'rgb(21,19,15)';
+const greyRGB=()=>{const d=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';return d?[150,148,142]:[120,116,108]};
+const RED=hex('#e23a2a');
+const target=(s,i)=>{const p=P[i],gc=hex(G[GI[p[3]]].c);
+ if(s<=1)return{...L.bowl[i],c:gc,a:0,sh:0};
+ if(s===2)return{...L.bowl[i],c:gc,a:1,sh:0};
+ if(s<=7){const t={...L.clu[i],c:gc,a:1,sh:1};
+  if(s===4&&!(p[3]==='Homemade'||p[3]==='Eating out'))t.a=.12;
+  if(s===5)t.a=.07;
+  if(s===6&&!p[4].includes('m'))t.a=.12;
+  if(s===7&&!p[4].includes('f'))t.a=.12;return t}
+ const t={...L.sca[i],c:gc,a:.85,sh:0};
+ if(s>=9){const q=p[3]==='Questions';t.c=q?RED:greyRGB();t.a=q?1:.38;if(q)t.r*=1.15}
+ return t};
+const D=P.map(()=>({x:0,y:0,r:0,c:[0,0,0],a:0,sh:0}));
+let anims=null,raf=0;
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const go=(s,instant)=>{
+ const now=performance.now(),from=D.map(d=>({...d,c:[...d.c]}));
+ const delay=i=>{if(instant||reduce)return 0;if(s===8)return (L.sca[i].x/W)*450+(i%9)*8;if(s===3)return (GI[P[i][3]]*45)+(i%13)*14;return (i%23)*9};
+ const dur=instant||reduce?0:s===3||s===8?1100:750;
+ anims=D.map((d,i)=>({f:from[i],t:target(s,i),d:delay(i)}));
+ const t0=now;cancelAnimationFrame(raf);
+ const tick=nw=>{let busy=false;anims.forEach((A,i)=>{let k=dur?(nw-t0-A.d)/dur:1;if(k<1)busy=true;k=Math.max(0,Math.min(1,k));const e=ease(k),f=A.f,t=A.t,d=D[i];
+   d.x=f.x+(t.x-f.x)*e;d.y=f.y+(t.y-f.y)*e;d.r=f.r+(t.r-f.r)*e;d.a=f.a+(t.a-f.a)*e;d.c=[0,1,2].map(j=>f.c[j]+(t.c[j]-f.c[j])*e);d.sh=k>.5?t.sh:f.sh});
+  paint();if(busy)raf=requestAnimationFrame(tick)};
+ raf=requestAnimationFrame(tick)};
+const paint=()=>{const dpr=devicePixelRatio||1;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const ink=INK();
+ D.forEach(d=>{if(d.a<.01||d.r<.3)return;ctx.globalAlpha=d.a;const col=`rgb(${d.c.map(Math.round).join(',')})`;
+  if(d.sh){const r=d.r;ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(d.x-r,d.y-r*.15);ctx.lineTo(d.x+r,d.y-r*.15);ctx.arc(d.x,d.y-r*.15,r,0,Math.PI);ctx.fill();
+   ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(d.x,d.y-r*.2,r*.92,r*.38,0,0,TAU);ctx.fill()}
+  else{ctx.fillStyle=col;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,TAU);ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle='rgba(0,0,0,.25)';ctx.stroke()}});
+ ctx.globalAlpha=1};
+
+/* overlay per state */
+const drawOv=s=>{let o='';const onBlue=s<=2,fg=onBlue?'#fff':'var(--ink)',mu=onBlue?'#cfd7f5':'var(--mute)';
+ if(s===1&&geo.lab){const{cx,cy,R,out}=geo,labs=[];wedges().forEach(w=>{const mid=(w.a0+w.a1)/2;labs.push({g:w.g,ax:cx+R*.98*Math.cos(mid),ay:cy+R*.98*Math.sin(mid),bx:cx+(out+10)*Math.cos(mid),by:cy+(out+10)*Math.sin(mid),right:Math.cos(mid)>=0})});
+  [true,false].forEach(side=>{const Ls=labs.filter(l=>l.right===side).sort((p,q)=>p.by-q.by);let last=-1e9;Ls.forEach(l=>{l.y=Math.max(l.by,last+40);last=l.y});const over=last-(H-20);if(over>0)Ls.forEach(l=>l.y-=over);
+   Ls.forEach((l,j)=>{const lx=side?cx+out+34:cx-out-34;o+=`<g class="fi" style="--d:${(j*.07).toFixed(2)}s"><polyline points="${l.ax},${l.ay} ${l.bx},${l.by} ${lx-(side?8:-8)},${l.y}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/><text x="${lx}" y="${l.y-2}" text-anchor="${side?'start':'end'}" fill="#fff" font-size="15" font-weight="600">${esc(l.g.g)}</text><text x="${lx}" y="${l.y+16}" text-anchor="${side?'start':'end'}" fill="#cfd7f5" font-size="13">${l.g.n} posts · ${esc(l.g.t)}</text></g>`})})}
+ if(s>=3&&s<=7)blocks.forEach((b,k)=>{const hi=(s===4&&(b.o.g==='Homemade'||b.o.g==='Eating out'));const dim=(s===4&&!hi)||s===5;
+  let extra='';if(s===6||s===7){const f=s===6?'m':'f';const n=P.filter(p=>p[3]===b.o.g&&p[4].includes(f)).length;extra=` · ${n} lit`}
+  o+=`<g class="fi" style="--d:${(.3+k*.05).toFixed(2)}s;opacity:${dim?.3:1}"><text x="${b.x}" y="${b.y+14}" font-size="${hi?15:13}" font-weight="600" fill="${hi?'var(--red)':fg}">${esc(b.o.g)}</text><text x="${b.x+b.w}" y="${b.y+14}" text-anchor="end" font-size="13" fill="${mu}">${b.o.n}${extra}</text></g>`});
+ if(s>=8){const{m,X,Y}=sx;const ticks=W<600?[100,300,1000,2000]:[100,200,500,1000,2000];
+  o+=`<g class="fi">`;[0,50,100,150,200].forEach(v=>o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`);
+  ticks.forEach(v=>o+=`<text x="${X(v)}" y="${H-m.b+22}" text-anchor="middle" font-size="13" fill="var(--mute)">${v>=1000?v/1000+'k':v}</text>`);
+  o+=`<text x="${W-m.r}" y="${H-m.b+44}" text-anchor="end" font-size="13" fill="var(--mute)">Upvotes (log scale) →</text><text x="${m.l-8}" y="${m.t-14}" font-size="13" fill="var(--mute)">↑ Comments</text></g>`;
+  if(s>=9){const md=a=>{const q=[...a].sort((x,y)=>x-y),h=q.length/2;return q.length%2?q[h|0]:(q[h-1]+q[h])/2};const mq=md(P.filter(p=>p[3]==='Questions').map(p=>p[2])),mo=md(P.filter(p=>p[3]!=='Questions').map(p=>p[2]));
+   [[mq,'var(--red)','Questions'],[mo,'var(--mute)','Everything else']].forEach(([v,c,l],j)=>{o+=`<g class="grow" style="--d:${(.5+j*.25)}s"><line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="2.5" stroke-dasharray="7 5"/></g>`;
+    o+=`<text class="fi" style="--d:${(1.2+j*.2)}s" x="${W-m.r}" y="${Y(v)-8}" text-anchor="end" font-size="14" font-weight="600" fill="${c}" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${l}: median ${v} comments</text>`})}}
+ ov.innerHTML=o};
+
+/* zero counter */
+const zero=$('zero'),zb=zero.querySelector('b');let zt=0;
+const runZero=on=>{zero.classList.toggle('on',on);cancelAnimationFrame(zt);if(!on){zb.textContent=N;return}
+ if(reduce){zb.textContent=0;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400);zb.textContent=Math.round(N*(1-(1-(1-k)**3)));if(k<1)zt=requestAnimationFrame(step);else{zb.classList.remove('stamp');void zb.offsetWidth;zb.classList.add('stamp')}};zt=requestAnimationFrame(step)};
+
+const setState=(s,instant)=>{const prev=state;state=s;
+ st1.classList.toggle('blue',s<=2);st1.classList.toggle('grains',s>=2);st1.classList.toggle('apart',s>=3);
+ go(s,instant);drawOv(s);if((s===5)!==(prev===5)||instant)runZero(s===5);if(s<8)tip.classList.remove('on')};
+
+const size1=()=>{const r=st1.getBoundingClientRect();W=r.width;H=r.height;const dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
+ [bowl,ov].forEach(s=>s.setAttribute('viewBox',`0 0 ${W} ${H}`));layout();drawBowl();setState(state,true)};
+let lastSz='';const ro1=new ResizeObserver(()=>{const k=Math.round(st1.clientWidth)+'x'+Math.round(st1.clientHeight);if(k!==lastSz){lastSz=k;size1()}});ro1.observe(st1);
+
+/* tooltip on dots */
+const near=e=>{if(state<3){tip.classList.remove('on');return}const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,bd=196;
+ D.forEach((d,i)=>{if(d.a<.3)return;const q=(d.x-x)**2+(d.y-y)**2;if(q<bd){bd=q;b=i}});
+ if(b<0){tip.classList.remove('on');return}const p=P[b];tip.innerHTML=`<b>${esc(p[0])}</b><span>${p[1].toLocaleString()} upvotes · ${p[2]} comments · ${esc(p[3])}</span>`;
+ const tw=260,lx=Math.min(W-tw-12,Math.max(12,D[b].x+14)),ly=D[b].y>H*.6?D[b].y-90:D[b].y+16;tip.style.left=lx+'px';tip.style.top=ly+'px';tip.classList.add('on')};
+cv.addEventListener('pointermove',near);cv.addEventListener('click',near);cv.addEventListener('pointerleave',()=>tip.classList.remove('on'));
+
+/* ---------- stage 2: the table ---------- */
+const st2=$('stage2'),ts=$('table');
+const DD=[['kimchi','김치','Kimchi','#d9452b','leaf','plate'],['rice','밥','Rice','#fbf8f0','grain','bowl'],['egg','계란','Egg','#fffdf7','egg','plate'],
+ ['soup','국','Soup','#d1572f','dot','bowl'],['jjigae','찌개','Jjigae','#e0662b','tofu','pot'],['kimbap','김밥','Kimbap','#1f1f1f','roll','plate'],
+ ['noodle','국수','Noodles','#ecd3a0','wave','bowl'],['pork','돼지고기','Pork','#e9a58f','strip','plate'],['chicken','치킨','Chicken','#d58a2c','dot','plate'],
+ ['bibimbap','비빔밥','Bibimbap','#f6f1e4','mix','pot'],['banchan','반찬','Banchan','#5e9a3a','leaf','plate'],['gochujang','고추장','Gochujang','#b8261b','dot','dish'],
+ ['bulgogi','불고기','Bulgogi','#7a3e25','strip','plate'],['tofu','두부','Tofu','#f7f2e2','tofu','plate'],['tteokbokki','떡볶이','Tteokbokki','#d93a22','tteok','plate'],
+ ['mandu','만두','Mandu','#f3ead3','mandu','plate'],['japchae','잡채','Japchae','#8a5a2b','wave','plate']
+].map(d=>({k:d[0],ko:d[1],en:d[2],c:d[3],p:d[4],v:d[5],n:DN.n[d[0]]||0,ex:DN.ex[d[0]]||''})).sort((a,b)=>b.n-a.n);
+const SERVE=[0,1,3,5,DD.length];let tstate=0,pick='';
+const food=(d,x,y,r,id)=>{const rr=rnd(d.n*31+7);let s=`<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><circle cx="${x}" cy="${y}" r="${r}" fill="${d.c}"/><g clip-path="url(#${id})">`;
+ const R=()=>[x+(rr()*2-1)*r,y+(rr()*2-1)*r];
+ if(d.p==='grain')for(let j=0;j<r*2.2;j++){const[a,b]=R();s+=`<ellipse cx="${a}" cy="${b}" rx="${r*.07}" ry="${r*.035}" fill="#e6dcc4" transform="rotate(${rr()*180} ${a} ${b})"/>`}
+ if(d.p==='leaf')for(let j=0;j<r*.5;j++){const[a,b]=R();s+=`<path d="M${a},${b}q${r*.25},${-r*.2} ${r*.45},0" stroke="rgba(255,240,220,.55)" stroke-width="${r*.09}" fill="none" stroke-linecap="round"/>`}
+ if(d.p==='dot')for(let j=0;j<r*.5;j++){const[a,b]=R();s+=`<circle cx="${a}" cy="${b}" r="${r*(.06+rr()*.1)}" fill="rgba(255,235,200,.45)"/>`}
+ if(d.p==='strip')for(let j=0;j<r*.45;j++){const[a,b]=R();s+=`<rect x="${a}" y="${b}" width="${r*.55}" height="${r*.16}" rx="${r*.08}" fill="rgba(60,25,10,.35)" transform="rotate(${rr()*180} ${a} ${b})"/>`}
+ if(d.p==='tofu')for(let j=0;j<7;j++){const[a,b]=R();s+=`<rect x="${a}" y="${b}" width="${r*.3}" height="${r*.3}" rx="2" fill="#fbf6e8" stroke="rgba(0,0,0,.08)"/>`}
+ if(d.p==='wave')for(let j=-5;j<=5;j++){const yy=y+j*r*.18;s+=`<path d="M${x-r},${yy} q${r*.25},${-r*.15} ${r*.5},0 t${r*.5},0 t${r*.5},0 t${r*.5},0" stroke="${d.k==='japchae'?'rgba(255,220,170,.5)':'rgba(170,120,60,.45)'}" stroke-width="${r*.05}" fill="none"/>`}
+ if(d.p==='tteok')for(let j=0;j<r*.35;j++){const[a,b]=R();s+=`<rect x="${a}" y="${b}" width="${r*.42}" height="${r*.17}" rx="${r*.085}" fill="#f6e9d8" transform="rotate(${rr()*180} ${a} ${b})"/>`}
+ if(d.p==='roll'){const rs=r*.3;for(let j=0;j<6;j++){const t=j/6*TAU,a=x+Math.cos(t)*r*.58,b=y+Math.sin(t)*r*.58;s+=`<circle cx="${a}" cy="${b}" r="${rs}" fill="#fbf8f0" stroke="#111" stroke-width="${rs*.25}"/><circle cx="${a}" cy="${b}" r="${rs*.35}" fill="${['#f4b400','#ee7b2c','#23855a'][j%3]}"/>`}s+=`<circle cx="${x}" cy="${y}" r="${rs}" fill="#fbf8f0" stroke="#111" stroke-width="${rs*.25}"/>`}
+ if(d.p==='egg')s+=`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="#f4b400"/><circle cx="${x-r*.13}" cy="${y-r*.13}" r="${r*.12}" fill="#ffe08a"/>`;
+ if(d.p==='mandu')for(let j=0;j<5;j++){const t=j/5*TAU,a=x+Math.cos(t)*r*.5,b=y+Math.sin(t)*r*.5;s+=`<ellipse cx="${a}" cy="${b}" rx="${r*.36}" ry="${r*.24}" fill="#fffaf0" stroke="rgba(0,0,0,.12)" transform="rotate(${t*57.3+90} ${a} ${b})"/>`}
+ if(d.p==='mix'){['#23855a','#ee7b2c','#f1dc9b','#7a3e25','#e23a2a','#97c25f'].forEach((c,j)=>{const a0=j/6*TAU,a1=(j+1)/6*TAU;s+=`<path d="M${x},${y}L${x+Math.cos(a0)*r},${y+Math.sin(a0)*r}A${r},${r} 0 0 1 ${x+Math.cos(a1)*r},${y+Math.sin(a1)*r}Z" fill="${c}" stroke="#f6f1e4" stroke-width="2"/>`});s+=`<circle cx="${x}" cy="${y}" r="${r*.3}" fill="#f4b400" stroke="#fffdf7" stroke-width="${r*.12}"/>`}
+ return s+'</g>'};
+let TW=0,TH=0;
+const drawTable=()=>{const r=st2.getBoundingClientRect();TW=r.width;TH=r.height;const W2=TW,H2=TH;
+ const tw=Math.min(W2*.94,1040),small=W2<600,gap=small?10:24,labH=small?36:44;let rmax=Math.min(92,tw*.12),rows,th;
+ for(let it=0;it<30;it++){const inner=tw-(small?20:48);DD.forEach(d=>{d.r=Math.max(12,rmax*Math.sqrt(d.n/DD[0].n));d.dw=Math.max(d.r*2.3,Math.max(d.ko.length*(small?14:17),(d.en.length+5)*7.2)+6)});
+  rows=[];let row=[],w=0;DD.forEach(d=>{if(row.length&&w+gap+d.dw>inner){rows.push({row,w});row=[];w=0}row.push(d);w+=(row.length>1?gap:0)+d.dw});rows.push({row,w});
+  th=rows.reduce((a,q)=>a+Math.max(...q.row.map(d=>d.r*2.3))+labH+8,0)+(small?60:84);if(th<=H2*.86)break;rmax*=.93}
+ const tx=(W2-tw)/2,ty=(H2-th)/2;let y=ty+(small?14:24),o='';
+ rows.forEach(({row,w})=>{const h=Math.max(...row.map(d=>d.r*2.3));let x=tx+(tw-w)/2;row.forEach((d,j)=>{if(j)x+=gap;d.x=x+d.dw/2;d.y=y+h/2;x+=d.dw});y+=h+labH+8});
+ o+=`<rect x="${tx+6}" y="${ty+10}" width="${tw}" height="${th}" rx="24" fill="rgba(40,20,5,.18)"/><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="24" fill="var(--wood)"/>`;
+ const gr=rnd(5);for(let j=0;j<14;j++){const yy=ty+gr()*th;o+=`<path d="M${tx},${yy} C${tx+tw*.3},${yy+(gr()-.5)*24} ${tx+tw*.6},${yy+(gr()-.5)*24} ${tx+tw},${yy+(gr()-.5)*16}" stroke="rgba(80,40,10,.12)" stroke-width="${1+gr()*2}" fill="none"/>`}
+ DD.forEach((d,i)=>{const R=d.r*1.15;o+=`<g class="dish" data-i="${i}" role="button" tabindex="-1" aria-label="${esc(d.en)}, mentioned in ${d.n} posts">`;
+  o+=`<ellipse cx="${d.x+R*.08}" cy="${d.y+R*.12}" rx="${R}" ry="${R}" fill="rgba(40,20,5,.28)"/>`;
+  o+=d.v==='pot'?`<circle cx="${d.x}" cy="${d.y}" r="${R}" fill="#26221f"/>`:`<circle cx="${d.x}" cy="${d.y}" r="${R}" fill="#fdfcf8" stroke="rgba(0,0,0,.1)"/>`+(d.v==='bowl'?`<circle cx="${d.x}" cy="${d.y}" r="${R*.92}" fill="none" stroke="#1d3fa0" stroke-width="${Math.max(1.5,R*.04)}"/>`:'');
+  o+=food(d,d.x,d.y,d.r*(d.v==='plate'?.78:.86),'c'+i);
+  if(['soup','jjigae','rice','bibimbap'].includes(d.k))o+=[-1,0,1].map((s,j)=>{const ax=d.x+s*d.r*.35,ay=d.y-d.r*.15;return `<path class="steam" style="--d:${(j*1.2+i*.3).toFixed(1)}s" d="M${ax},${ay} c${-d.r*.12},${-d.r*.18} ${d.r*.12},${-d.r*.3} 0,${-d.r*.48} s${d.r*.12},${-d.r*.3} 0,${-d.r*.46}" stroke="rgba(255,255,255,.85)" stroke-width="${Math.max(2.5,d.r*.06)}"/>`}).join('');
+  o+=`<circle class="ring" cx="${d.x}" cy="${d.y}" r="${R+5}" fill="none" stroke="#f4b400" stroke-width="4"/>`;
+  const ly=d.y+R+(small?20:26);o+=`<text x="${d.x}" y="${ly}" text-anchor="middle" font-family="Black Han Sans" font-size="${small?14:17}" fill="var(--woodink)">${d.ko}</text><text x="${d.x}" y="${ly+(small?15:18)}" text-anchor="middle" font-size="13" fill="var(--woodink)">${esc(d.en)} · ${d.n}</text></g>`});
+ const L2=small?120:190,ux=tx+tw-(small?20:40)-L2,uy=ty+th-(small?22:32);
+ o+=`<g aria-hidden="true"><ellipse cx="${ux+L2*.12}" cy="${uy}" rx="${L2*.12}" ry="${L2*.055}" fill="#c9ccd2" stroke="#8d939c"/><rect x="${ux+L2*.22}" y="${uy-2.5}" width="${L2*.75}" height="5" rx="2.5" fill="#b9bdc4"/><polygon points="${ux-L2*.05},${uy-14} ${ux+L2},${uy-18} ${ux+L2},${uy-14} ${ux-L2*.05},${uy-12}" fill="#9aa0a8"/></g>`;
+ ts.setAttribute('viewBox',`0 0 ${W2} ${H2}`);ts.innerHTML=o;applyTable(true)};
+const applyTable=instant=>{const n=SERVE[tstate],prevOn=[...ts.querySelectorAll('.dish.on')].length;let k=0;
+ ts.querySelectorAll('.dish').forEach((g,i)=>{const on=i<n;if(on&&!g.classList.contains('on')){g.style.setProperty('--d',instant?'0s':(k++*.09).toFixed(2)+'s')}else if(!on)g.style.setProperty('--d','0s');
+  g.classList.toggle('on',on);g.setAttribute('tabindex',on&&tstate===4?'0':'-1');
+  const fresh=tstate>0&&tstate<4&&i>=SERVE[tstate-1]&&i<n;g.classList.toggle('sel',pick!==''?String(i)===pick:fresh)})};
+const capDish=i=>{const d=DD[i],c=$('dishcap');c.querySelector('.hd').textContent=`${d.ko}  ${d.en}`;c.querySelector('.m').textContent=`Mentioned in ${d.n} of ${N} posts (${Math.round(d.n/N*100)}%).`+(d.ex?` Top post naming it: “${d.ex.length>70?d.ex.slice(0,68)+'…':d.ex}”`:'')};
+const choose=i=>{if(tstate!==4)return;pick=String(i);capDish(i);applyTable(false)};
+ts.addEventListener('click',e=>{const g=e.target.closest('.dish.on');if(g)choose(+g.dataset.i)});
+ts.addEventListener('keydown',e=>{const g=e.target.closest('.dish.on');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(+g.dataset.i)}});
+capDish(0);
+let lastT='';const ro2=new ResizeObserver(()=>{const k=Math.round(st2.clientWidth)+'x'+Math.round(st2.clientHeight);if(k!==lastT){lastT=k;drawTable()}});ro2.observe(st2);
+
+/* ---------- scroll driver ---------- */
+const steps1=[...document.querySelectorAll('#s1 .step')],steps2=[...document.querySelectorAll('#s2 .step')];
+const activeIn=steps=>{let a=-1;steps.forEach((s,i)=>{const c=s.querySelector('.card').getBoundingClientRect();if(c.top<innerHeight*.78)a=i});return a};
+const prog=$('prog');let tk=false;
+const onScroll=()=>{tk=false;const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;
+ const a1=Math.max(0,activeIn(steps1));steps1.forEach((s,i)=>s.classList.toggle('on',i===activeIn(steps1)));if(a1!==state)setState(a1);
+ const a2=activeIn(steps2);steps2.forEach((s,i)=>s.classList.toggle('on',i===a2));const t2=Math.max(0,a2);if(t2!==tstate){tstate=t2;if(tstate<4)pick='';applyTable(false)}};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+
+/* start the bowl animation when the stage arrives */
+const ioGo=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!reduce){st1.classList.add('go');ioGo.disconnect();setTimeout(()=>st1.classList.add('gone'),2600)}},{threshold:.35});ioGo.observe(st1);
+/* reveal blocks */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* Enter / Shift+Enter: step through the story */
+const stops=[$('top'),...steps1,$('mid'),...steps2,$('end')];
+const stopY=el=>{const r=el.getBoundingClientRect(),c=el.querySelector('.card');if(c){const cr=c.getBoundingClientRect();return scrollY+cr.top+cr.height/2-innerHeight/2}return scrollY+r.top};
+const goStop=dir=>{const y=scrollY+2;let i;if(dir>0){i=stops.findIndex(el=>stopY(el)>y+8)}else{i=-1;stops.forEach((el,k)=>{if(stopY(el)<y-8)i=k})}
+ if(i<0)return;scrollTo({top:Math.max(0,stopY(stops[i])),behavior:reduce?'auto':'smooth'})};
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&t.closest&&t.closest('button,a,input,textarea,select,[role=button],[tabindex]:not([tabindex="-1"])'))return;e.preventDefault();goStop(e.shiftKey?-1:1)});
+$('cue').addEventListener('click',()=>goStop(1));
+$('back').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+onScroll();
+}
+</script>
+</body>
+</html>
