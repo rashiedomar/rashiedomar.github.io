@@ -47,7 +47,7 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
   <article class="data-story-item" id="breathing-africa">
     <div class="data-story-item__thumb">
       <a href="https://rashiedomar.github.io/Breathing-Africa/">
-        <img src="/images/data-stories/breathing-africa.webp" alt="Glowing rivers, dust and greenery form a map of Africa" loading="lazy">
+        <img src="/images/data-stories/breathing-africa-landscape.webp" alt="Glowing rivers, dust and greenery form a map of Africa" loading="lazy">
       </a>
     </div>
     <div class="data-story-item__body">

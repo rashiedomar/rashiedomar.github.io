@@ -16,27 +16,38 @@
 .data-story-item {
   display: flex;
   align-items: flex-start;
+  gap: clamp(14px, 2vw, 24px);
   margin-bottom: 1.25em;
 }
 
 .data-story-item__thumb {
   flex: 0 0 170px;
-  padding-right: 2%;
+  min-width: 0;
 
   a {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     border-bottom: 0 !important;
+    border-radius: 3px;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
   }
 
   img {
     display: block;
     width: 100%;
-    border: 1px solid #d3d3d3;
-    border-style: outset;
+    height: 100%;
+    object-fit: cover;
   }
 }
 
 .data-story-item__body {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 .data-story-tags {
@@ -81,8 +92,8 @@
   }
 
   .data-story-item__thumb {
-    max-width: 220px;
-    padding-right: 0;
+    width: 100%;
+    max-width: 360px;
     margin-bottom: 0.5em;
   }
 }
