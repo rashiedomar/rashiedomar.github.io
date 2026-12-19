@@ -44,6 +44,24 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
+  <article class="data-story-item" id="breathing-africa">
+    <div class="data-story-item__thumb">
+      <a href="https://rashiedomar.github.io/Breathing-Africa/">
+        <img src="/images/data-stories/breathing-africa.webp" alt="Glowing rivers, dust and greenery form a map of Africa" loading="lazy">
+      </a>
+    </div>
+    <div class="data-story-item__body">
+      <b class="archive__item-subtitle">Breathing Africa</b>
+      <p class="archive__item-publication">A generative artwork that draws Africa through its rivers. Dust, rain, river discharge and satellite fire detections shape the animation and the companion Field Notes dashboard.</p>
+      <p class="data-story-tags"><span class="page__taxonomy-item">Geospatial</span><span class="page__taxonomy-item">Data Visualization</span><span class="page__taxonomy-item">Dashboard</span></p>
+      <p class="data-story-links">
+        <a href="https://rashiedomar.github.io/Breathing-Africa/"><i class="fas fa-fw fa-link zoom" aria-hidden="true"></i>Animated Map</a>
+        <a href="https://rashiedomar.github.io/Breathing-Africa/dashboard/"><i class="fas fa-fw fa-chart-bar zoom" aria-hidden="true"></i>Field Notes Dashboard</a>
+        <a href="https://github.com/rashiedomar/Breathing-Africa" target="_blank" rel="noopener"><i class="fab fa-fw fa-github zoom" aria-hidden="true"></i>GitHub</a>
+      </p>
+    </div>
+  </article>
+
   <!-- Pinned story: replace thumbnail, summary, links, and tags here when final content is ready. -->
   <article class="data-story-item" id="fincpa-compliance-pipeline">
     <div class="data-story-item__thumb">
