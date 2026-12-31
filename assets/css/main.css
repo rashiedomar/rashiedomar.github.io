@@ -16,7 +16,7 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
 }
 
 .work-heading {
-  margin: 2.6rem 0 1rem;
+  margin: 2.1rem 0 0.8rem;
   padding: 0;
   border: 0;
   font-size: 1.25em;
@@ -24,12 +24,10 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
 
 .work-grid {
   display: grid;
-  gap: 1.5rem 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem 0.9rem;
   margin: 0;
 }
-
-.work-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.work-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .work-card,
 .work-card:hover,
@@ -72,8 +70,8 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
 .work-card__meta { display: block; }
 
 .work-card__title {
-  margin-top: 0.6rem;
-  font-size: 0.9em;
+  margin-top: 0.45rem;
+  font-size: 0.78em;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -81,7 +79,7 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
 .work-card__meta {
   margin-top: 0.15rem;
   color: #646b70;
-  font-size: 0.78em;
+  font-size: 0.68em;
   line-height: 1.4;
 }
 
@@ -148,8 +146,7 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
 }
 
 @media (max-width: 37.5em) {
-  .work-grid--2,
-  .work-grid--3 { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .cv-item { gap: 0.9rem; }
 
