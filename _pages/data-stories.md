@@ -24,7 +24,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
 
 <div class="data-story-list" id="all">
 
-  <!-- Featured story: Nobody Here Is a Tourist. -->
   <article class="data-story-item" id="tourist-taste-korean-food">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/tourist-taste-korean-food/preview-story.png" target="_blank" rel="noopener">
@@ -62,7 +61,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
-  <!-- Pinned story: replace thumbnail, summary, links, and tags here when final content is ready. -->
   <article class="data-story-item" id="fincpa-compliance-pipeline">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/fincpa-compliance-pipeline/safeguard-ai-workflow.png" target="_blank" rel="noopener">
@@ -82,7 +80,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
-  <!-- Interactive landscape dashboard. -->
   <article class="data-story-item" id="landscape-explorer-3d">
     <div class="data-story-item__thumb">
       <a href="https://rashiedomar.github.io/landscape-explorer-3d/" target="_blank" rel="noopener">
@@ -101,7 +98,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
-  <!-- Story 1: interactive 3D landslide inventory story. -->
   <article class="data-story-item" id="occupancy-landslide-inventories">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/occupancy-landslide-inventories.png" target="_blank" rel="noopener">
@@ -119,7 +115,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
-  <!-- Story 1: replace thumbnail, summary, links, and tags here when final content is ready. -->
   <article class="data-story-item" id="seoul-live-city-lens">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/seoul-live-city-lens-live.png" target="_blank" rel="noopener">
@@ -138,7 +133,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
-  <!-- Story 2: replace thumbnail, summary, links, and tags here when final content is ready. -->
   <article class="data-story-item" id="listen-to-the-river">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/listen-to-the-river-thumbnail.png" target="_blank" rel="noopener">
@@ -158,7 +152,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
   </article>
 
 
-  <!-- Story 4: replace thumbnail, summary, links, and tags here when final content is ready. -->
   <article class="data-story-item" id="when-seoul-was-built">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/when-seoul-was-built/preview-v2.svg" target="_blank" rel="noopener">
@@ -177,7 +170,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
-  <!-- Story 5: replace thumbnail, summary, links, and tags here when final content is ready. -->
   <article class="data-story-item" id="somali-wikipedia-corpus">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/somali-wikipedia-corpus/preview3.png" target="_blank" rel="noopener">
@@ -196,7 +188,6 @@ A curated collection of my selected work across Vision AI, geospatial analysis, 
     </div>
   </article>
 
-  <!-- Story 6: replace thumbnail, summary, links, and tags here when final content is ready. -->
   <article class="data-story-item" id="strata-of-seoul">
     <div class="data-story-item__thumb">
       <a href="/images/data-stories/strata-of-seoul-v2.svg" target="_blank" rel="noopener">
