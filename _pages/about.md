@@ -20,8 +20,6 @@ That is the question I keep coming back to: how do you tell what happened from h
 
 By day I'm a data analyst at AFC Mining, where it goes underground: what is down there, when all you can see is the surface? I'm also co-founder and CTO of [Ogaal Labs](https://ogaallabs.com/), where it turns into sound: what does a machine hear when someone speaks Somali?
 
-So, two photos, one street. If you know how to tell, [write to me](mailto:rashiidmatan@gmail.com). If you have a better question, write sooner.
-
 </div>
 
 <h2 class="work-heading">Research</h2>
