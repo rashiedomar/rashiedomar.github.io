@@ -1,10 +1,10 @@
 ---
-title: "Data-Efficient Crosswalk Segmentation from Overhead CCTV via Confidence- and Geometry-Guided Pseudo-Labeling"
+title: "Confident but Narrow: Viewpoint Bias in Pseudo-Label Selection for Overhead CCTV Crosswalk Segmentation"
 authors: "Abdirashid Omar, Jonghyuk Park"
 collection: publications
 order: 4
 permalink: /publication/crosswalk-segmentation
-tldr: "A data-efficient DeepLabV3-ResNet50 pipeline for overhead-CCTV crosswalk segmentation that reaches 88.91% IoU on 40 held-out, manually labelled images using 241 manual annotations and confidence- and geometry-guided pseudo-label selection from 5,926 unlabelled frames."
+tldr: "Choosing pseudo-labels by model confidence kept frames from only 15 of 64 CCTV cameras. The paper measures this viewpoint bias and proposes a camera-balanced selection rule for future evaluation. The teacher model reaches 88.91% IoU on 40 labelled validation frames."
 date: 2026-09-01
 venue: "arXiv preprint, 2026"
 preprint: ""
